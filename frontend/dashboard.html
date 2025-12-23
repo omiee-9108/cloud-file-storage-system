@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cloud File Storage System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>☁️ Cloud File Storage</h2>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h1>Mini Google Drive</h1>
+        <p>Upload your files securely to the cloud</p>
+
+        <input type="file" id="fileInput">
+        <button onclick="uploadFile()">Upload File</button>
+
+        <div id="status"></div>
+    </div>
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:5001/upload";
+
+function uploadFile() {
+    const fileInput = document.getElementById("fileInput");
+    const status = document.getElementById("status");
+
+    if (!fileInput.files.length) {
+        status.innerHTML = "⚠️ Please select a file.";
+        status.style.color = "red";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    status.innerHTML = "⏳ Uploading...";
+    status.style.color = "#333";
+
+    fetch(API_URL, {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        status.innerHTML = "✅ File uploaded successfully!";
+        status.style.color = "green";
+    })
+    .catch(err => {
+        status.innerHTML = "❌ Upload failed!";
+        status.style.color = "red";
+    });
+}
+</script>
+
+</body>
+</html>
